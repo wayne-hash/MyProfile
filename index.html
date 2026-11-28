@@ -165,6 +165,27 @@
   .route-halo { fill: none; stroke: rgba(28,58,74,.09); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
   .route-main { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .route-inner { fill: none; stroke: var(--paper-light); stroke-width: 1.4; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .9; }
+  /* 霓虹流光：底层微光 + 发光段 + 白色核心 */
+  .neon-track { fill: none; stroke: #2fd4e6; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: .18; filter: url(#neonBlur); }
+  .neon-glow {
+    fill: none; stroke: #29d2e8; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round;
+    opacity: .72; filter: url(#neonBlur);
+    stroke-dasharray: 34 216;
+    animation: neonFlow 2.1s linear infinite;
+  }
+  .neon-core {
+    fill: none; stroke: #f4ffff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+    opacity: .96;
+    stroke-dasharray: 34 216;
+    animation: neonFlow 2.1s linear infinite;
+  }
+  @keyframes neonFlow {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: -250; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .neon-glow, .neon-core { animation: none; }
+  }
 
   /* 每个站点 */
   .stop {
@@ -335,9 +356,17 @@
 <main class="journey" id="journey">
 
   <svg class="route-svg" id="routeSvg" aria-hidden="true">
+    <defs>
+      <filter id="neonBlur" x="-30%" y="-10%" width="160%" height="120%">
+        <feGaussianBlur stdDeviation="4"/>
+      </filter>
+    </defs>
     <path class="route-halo" id="routeHalo"></path>
     <path class="route-main" id="routeMain"></path>
     <path class="route-inner" id="routeInner"></path>
+    <path class="neon-track" id="neonTrack"></path>
+    <path class="neon-glow" id="neonGlow"></path>
+    <path class="neon-core" id="neonCore"></path>
     <g id="routeTicks"></g>
   </svg>
 
@@ -410,6 +439,9 @@
     var mainPath = document.getElementById('routeMain');
     var haloPath = document.getElementById('routeHalo');
     var innerPath = document.getElementById('routeInner');
+    var neonTrack = document.getElementById('neonTrack');
+    var neonGlow = document.getElementById('neonGlow');
+    var neonCore = document.getElementById('neonCore');
     var ticks = document.getElementById('routeTicks');
     var dots = Array.prototype.slice.call(journey.querySelectorAll('.dot'));
     var stops = Array.prototype.slice.call(journey.querySelectorAll('.stop'));
@@ -446,15 +478,34 @@
       });
       if (pts.length < 2) return;
 
+      // 在相邻站点之间插入不规则中间控制点：横向伪随机摆动，
+      // 靠近站点处用正弦包络衰减到 0，保证路线仍严格经过每个圆点。
+      var wander = [.86, -.52, 1, -.74, .58, -.95, .7, -.42, .92, -.63, .78, -1, .55, -.87, .68, -.5, .82, -.72, .95, -.58];
+      var span = Math.max(38, Math.min(150, w * .13));
+      var k = 5;
+      var dense = [pts[0]];
+      for (var s = 0; s < pts.length - 1; s++) {
+        var a = pts[s], b = pts[s + 1];
+        for (var j = 1; j <= k; j++) {
+          var t = j / (k + 1);
+          var n = wander[(s * (k + 1) + j) % wander.length];
+          dense.push({
+            x: a.x + (b.x - a.x) * t + n * Math.sin(Math.PI * t) * span,
+            y: a.y + (b.y - a.y) * t
+          });
+        }
+        dense.push(pts[s + 1]);
+      }
+
       // 首尾各延伸一段，让路线像从图外延伸进来
-      var first = pts[0], second = pts[1];
-      var last = pts[pts.length - 1], prev = pts[pts.length - 2];
+      var first = dense[0], second = dense[1];
+      var last = dense[dense.length - 1], prev = dense[dense.length - 2];
       var all = [{ x: first.x - (second.x - first.x) * .25, y: -40 }]
-        .concat(pts)
+        .concat(dense)
         .concat([{ x: last.x + (last.x - prev.x) * .25, y: h + 40 }]);
 
       var d = smooth(all);
-      [haloPath, mainPath, innerPath].forEach(function (p) { p.setAttribute('d', d); });
+      [haloPath, mainPath, innerPath, neonTrack, neonGlow, neonCore].forEach(function (p) { p.setAttribute('d', d); });
 
       // 沿路线均匀撒里程刻度，强化"路径"质感
       var marks = '';
