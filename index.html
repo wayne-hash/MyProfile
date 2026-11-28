@@ -3,457 +3,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>个人述职展示 · 晋升汇报</title>
+<title>晋升路线图 · 自我展示</title>
 <style>
   :root {
     --navy: #14283f;
-    --navy-soft: #1d3a5c;
     --gold: #c6a15b;
     --ink: #1f2933;
-    --muted: #637181;
-    --line: #e3e8ee;
-    --paper: #f7f8fa;
-    --amber-bg: #fff4d6;
-    --amber-line: #d9a441;
+    --bg: #f6f8fb;
+    --line: #dde5ee;
+    --todo-bg: #fff4d6;
+    --todo-line: #d9a441;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
     color: var(--ink);
-    background: #fff;
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   .todo {
-    background: var(--amber-bg);
-    border-bottom: 1px dashed var(--amber-line);
+    background: var(--todo-bg);
+    border-bottom: 1px dashed var(--todo-line);
     color: #7a5310;
     padding: 0 5px;
     border-radius: 3px;
     font-size: 0.9em;
+  }
+
+  /* 顶部信息条 */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 34px;
+    background: rgba(246, 248, 251, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-size: 14px; font-weight: 600; color: var(--navy); letter-spacing: .08em; }
+  .brand span { font-weight: 400; color: #8a98a8; margin-left: 10px; font-size: 12px; }
+  .counter { font-size: 13px; color: #8a98a8; letter-spacing: .18em; font-variant-numeric: tabular-nums; }
+  .counter b { color: var(--navy); font-weight: 600; }
+  .notice {
+    position: fixed;
+    z-index: 21;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    background: #fff8e6;
+    border: 1px solid #f0dfb8;
+    color: #755418;
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     white-space: nowrap;
   }
-  #notice {
-    background: #fff8e6;
-    border-bottom: 1px solid #f0dfb8;
-    color: #755418;
-    font-size: 13px;
-    padding: 9px 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    position: relative;
-  }
-  #notice button {
+  .notice button {
     border: 1px solid #d9c69c;
     background: transparent;
     color: #755418;
-    border-radius: 4px;
-    cursor: pointer;
-    padding: 1px 9px;
-    font-size: 12px;
-  }
-  .hero {
-    background: var(--navy);
-    color: #fff;
-    min-height: 88vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 80px 24px 60px;
-    position: relative;
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 80px;
-    height: 3px;
-    background: var(--gold);
-    transform: translateX(-50%);
-  }
-  .hero .eyebrow {
-    color: var(--gold);
-    letter-spacing: 0.35em;
-    font-size: 13px;
-    margin-bottom: 26px;
-  }
-  .hero h1 {
-    font-size: clamp(40px, 7vw, 76px);
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    line-height: 1.25;
-  }
-  .hero .role {
-    font-size: clamp(16px, 2.2vw, 22px);
-    color: #cbd8e6;
-    margin-top: 18px;
-  }
-  .hero .target {
-    margin-top: 30px;
-    display: inline-block;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    padding: 8px 22px;
-    border-radius: 30px;
-    font-size: 14px;
-    letter-spacing: 0.08em;
-  }
-  .hero .pitch {
-    max-width: 680px;
-    margin: 32px auto 0;
-    color: #dbe4ee;
-    font-size: clamp(15px, 1.8vw, 18px);
-    line-height: 1.9;
-  }
-  .hero .todo { background: #3a4a5e; border-color: var(--gold); color: #ffe6ad; }
-  .scroll-hint {
-    margin-top: 54px;
-    font-size: 12px;
-    color: #8fa3b8;
-    letter-spacing: 0.2em;
-  }
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(255,255,255,0.96);
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    justify-content: center;
-    gap: 34px;
-    padding: 14px 20px;
-    font-size: 14px;
-  }
-  nav a { color: var(--muted); text-decoration: none; transition: color .2s; }
-  nav a:hover, nav a.active { color: var(--navy); font-weight: 600; }
-  #progress {
-    position: absolute;
-    left: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--gold);
-    width: 0;
-  }
-  section { max-width: 1060px; margin: 0 auto; padding: 92px 28px; }
-  .sec-head { margin-bottom: 42px; }
-  .sec-no {
-    color: var(--gold);
-    font-size: 13px;
-    letter-spacing: 0.25em;
-    font-weight: 600;
-  }
-  .sec-head h2 {
-    font-size: clamp(26px, 4vw, 36px);
-    color: var(--navy);
-    margin-top: 8px;
-    font-weight: 600;
-  }
-  .sec-head p { color: var(--muted); margin-top: 10px; max-width: 680px; }
-  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
-  .metric {
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--navy);
-    border-radius: 8px;
-    padding: 26px 22px;
-    background: var(--paper);
-  }
-  .metric .num { font-size: 34px; color: var(--navy); font-weight: 600; line-height: 1.2; }
-  .metric .label { color: var(--ink); margin-top: 8px; font-size: 15px; }
-  .metric .desc { color: var(--muted); font-size: 13px; margin-top: 8px; line-height: 1.7; }
-  .card {
-    border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 30px 32px;
-    margin-bottom: 22px;
-    background: #fff;
-    transition: box-shadow .25s, transform .25s;
+    cursor: pointer;
+    padding: 0 8px;
+    font-size: 11px;
   }
-  .card:hover { box-shadow: 0 12px 30px rgba(20,40,63,.08); transform: translateY(-2px); }
-  .card .tag {
-    display: inline-block;
-    font-size: 12px;
-    color: var(--navy);
-    background: #edf2f7;
-    padding: 3px 12px;
-    border-radius: 20px;
-    margin-bottom: 12px;
+
+  /* 路线容器 */
+  .journey {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
   }
-  .card h3 { font-size: 20px; color: var(--navy); font-weight: 600; }
-  .card ul { margin: 14px 0 0 20px; color: var(--muted); font-size: 14px; }
-  .card li { margin-bottom: 6px; }
-  .card .result {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--line);
-    font-size: 14px;
-    color: var(--ink);
-  }
-  .card .result b { color: var(--navy); }
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px 46px; }
-  .skill-row { margin-bottom: 16px; }
-  .skill-row .sk { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
-  .bar { height: 7px; background: #edf1f5; border-radius: 5px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--navy); border-radius: 5px; }
-  .chips { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips span { border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; font-size: 13px; color: var(--muted); }
-  .timeline { border-left: 2px solid var(--line); margin-left: 12px; padding-left: 32px; }
-  .tl-item { position: relative; padding-bottom: 34px; }
-  .tl-item:last-child { padding-bottom: 0; }
-  .tl-item::before {
-    content: "";
+  .route-svg {
     position: absolute;
-    left: -41px;
-    top: 8px;
-    width: 12px;
-    height: 12px;
-    background: var(--gold);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* 每个站点 */
+  .stop {
+    position: relative;
+    height: 100vh;
+    min-height: 660px;
+    z-index: 1;
+  }
+  .stop.l { --x: 30%; }
+  .stop.r { --x: 70%; }
+
+  .node {
+    position: absolute;
+    top: 50%;
+    left: var(--x);
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  }
+  .stop.r .node { flex-direction: row-reverse; }
+  .dot {
+    width: 17px;
+    height: 17px;
     border-radius: 50%;
-    border: 3px solid #fff;
+    background: #c3cedb;
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 1px #d5dfea;
+    flex: none;
+    transition: width .5s cubic-bezier(.2, .8, .2, 1), height .5s cubic-bezier(.2, .8, .2, 1), background .5s, box-shadow .5s;
   }
-  .tl-item .when { color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: .08em; }
-  .tl-item h3 { color: var(--navy); font-size: 18px; margin: 4px 0 8px; font-weight: 600; }
-  .tl-item p { color: var(--muted); font-size: 14px; }
-  .closing {
+  .num, .label {
+    font-size: 13px;
+    color: #a4b1c0;
+    transition: color .5s, font-size .5s;
+  }
+  .num { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+
+  .card {
+    position: absolute;
+    top: 50%;
+    width: min(430px, 40vw);
+    opacity: 0;
+    transform: translateY(-50%) scale(.92);
+    transition: opacity .5s, transform .5s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: none;
+  }
+  .stop.l .card { left: calc(30% + 62px); }
+  .stop.r .card { right: calc(30% + 62px); text-align: right; }
+  .kicker {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: .24em;
+    font-weight: 600;
+  }
+  .card h2 {
+    font-size: 22px;
+    color: #9aa7b5;
+    margin: 10px 0 16px;
+    font-weight: 600;
+    transition: color .5s, font-size .5s;
+  }
+  .card p, .card ul {
+    font-size: 14px;
+    color: #a4b1c0;
+    line-height: 1.95;
+    transition: color .5s, font-size .5s;
+  }
+  .card ul { margin-left: 18px; }
+  .card li { margin-bottom: 6px; }
+  .stop.r .card ul { list-style-position: inside; margin-left: 0; }
+
+  /* 激活状态 */
+  .stop.active .dot {
+    width: 32px;
+    height: 32px;
     background: var(--navy);
-    color: #fff;
-    text-align: center;
-    padding: 80px 24px;
-    max-width: none;
+    box-shadow: 0 0 0 5px rgba(198, 161, 91, .32), 0 8px 20px rgba(20, 40, 63, .28);
   }
-  .closing h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 600; }
-  .closing p { color: #cbd8e6; margin-top: 14px; }
-  .closing .contact { margin-top: 32px; font-size: 14px; color: #cbd8e6; }
-  .closing .todo { background: #3a4a5e; border-color: var(--gold); color: #ffe6ad; }
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.show { opacity: 1; transform: none; }
-  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 22px; background: #0f1f31; }
-  @media (max-width: 640px) {
-    nav { gap: 16px; font-size: 13px; flex-wrap: wrap; }
-    section { padding: 64px 20px; }
-    .card { padding: 22px 20px; }
+  .stop.active .num, .stop.active .label { color: var(--ink); font-size: 14px; font-weight: 600; }
+  .stop.active .card { opacity: 1; transform: translateY(-50%) scale(1); pointer-events: auto; }
+  .stop.active .card h2 { color: #14181d; font-size: 30px; }
+  .stop.active .card p, .stop.active .card ul { color: #3b4552; font-size: 15px; }
+
+  @media (max-width: 760px) {
+    .topbar { padding: 14px 18px; }
+    .brand span { display: none; }
+    .route-svg { display: none; }
+    .journey::before {
+      content: "";
+      position: absolute;
+      left: 15%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: var(--line);
+    }
+    .stop.l, .stop.r { --x: 15%; }
+    .stop.r .node { flex-direction: row; }
+    .stop.l .card, .stop.r .card {
+      left: calc(15% + 42px);
+      right: auto;
+      text-align: left;
+      width: calc(85% - 62px);
+    }
+    .stop.r .card ul { list-style-position: outside; margin-left: 18px; }
+    .card h2 { font-size: 20px; }
+    .stop.active .card h2 { font-size: 24px; }
+    .notice { bottom: 14px; font-size: 11px; white-space: normal; width: calc(100% - 32px); justify-content: center; }
   }
+
   @media print {
-    nav, #notice, .scroll-hint, .reveal { opacity: 1 !important; transform: none !important; }
-    nav, #notice, .scroll-hint { display: none !important; }
-    .hero { min-height: auto; padding: 50px 20px; }
-    .card, .metric { break-inside: avoid; }
-    section { padding: 30px 0; }
+    .topbar, .notice { display: none; }
+    .route-svg, .journey::before { display: none; }
+    .stop { height: auto; min-height: 0; padding: 34px 0; page-break-inside: avoid; }
+    .node { position: static; transform: none; margin-bottom: 14px; }
+    .dot { width: 14px; height: 14px; background: var(--navy); }
+    .num, .label { color: var(--ink); }
+    .card, .stop.l .card, .stop.r .card {
+      position: static;
+      opacity: 1;
+      transform: none;
+      width: 100%;
+      text-align: left;
+    }
+    .card h2, .stop.active .card h2 { font-size: 22px; color: #111; }
+    .card p, .card ul, .stop.active .card p, .stop.active .card ul { font-size: 14px; color: #333; }
   }
 </style>
 </head>
 <body>
 
-<div id="notice">
-  <span>演示草稿：黄色标记为待填 / 待核实内容，汇报前请逐项替换。点击右上角可隐藏本提示。</span>
+<div class="topbar">
+  <div class="brand">晋升路线图 <span>SELF PRESENTATION</span></div>
+  <div class="counter"><b id="currentIdx">--</b> / <span id="totalIdx">06</span></div>
+</div>
+
+<div class="notice" id="notice">
+  <span>演示草稿：黄色标记为待填内容，汇报前请逐项替换。</span>
   <button onclick="document.getElementById('notice').style.display='none'">隐藏</button>
 </div>
 
-<header class="hero">
-  <div class="eyebrow">SELF PRESENTATION</div>
-  <h1><span class="todo">待填：姓名</span></h1>
-  <div class="role"><span class="todo">待填：所在部门 / 当前岗位</span></div>
-  <div class="target">晋升目标：<span class="todo">待填：目标职级</span></div>
-  <p class="pitch">
-    <span class="todo">待填：一句话定位，例如"把模糊的业务问题拆成可执行方案，并推动落地的人"</span>。
-    过去一段时间，我持续在 <span class="todo">待填：核心职责领域</span> 上沉淀方法、量化结果、复盘问题，
-    希望把这份可复用的经验带到更高的岗位上。
-  </p>
-  <div class="scroll-hint">向下滚动 ↓</div>
-</header>
+<main class="journey" id="journey">
 
-<nav>
-  <a href="#achievement">核心业绩</a>
-  <a href="#projects">代表项目</a>
-  <a href="#skills">能力矩阵</a>
-  <a href="#growth">成长规划</a>
-  <div id="progress"></div>
-</nav>
+  <svg class="route-svg" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M 50 0 C 50 25 30 25 30 50 C 30 100 70 100 70 150 C 70 200 30 200 30 250 C 30 300 70 300 70 350 C 70 400 30 400 30 450 C 30 500 70 500 70 550 C 70 575 70 575 70 600"
+          fill="none" stroke="#d5dfea" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <path d="M 50 0 C 50 25 30 25 30 50 C 30 100 70 100 70 150 C 70 200 30 200 30 250 C 30 300 70 300 70 350 C 70 400 30 400 30 450 C 30 500 70 500 70 550 C 70 575 70 575 70 600"
+          fill="none" stroke="#9fb0c2" stroke-width="1.1" stroke-dasharray="5 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>
 
-<section id="achievement" class="reveal">
-  <div class="sec-head">
-    <div class="sec-no">01 / ACHIEVEMENT</div>
-    <h2>核心业绩与业务诊断</h2>
-    <p>用数字说明问题，用分析说明价值。以下为草稿数据，请以最终核实口径为准。</p>
-  </div>
-  <div class="metrics">
-    <div class="metric">
-      <div class="num">15 秒</div>
-      <div class="label">单条成片规格</div>
-      <div class="desc">AI 视频项目标准产出单元</div>
+  <section class="stop l">
+    <div class="node"><span class="dot"></span><span class="num">01</span><span class="label">待填：站点名</span></div>
+    <div class="card">
+      <div class="kicker">STOP 01</div>
+      <h2>待填：节点标题</h2>
+      <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议用一两句话说明背景与你承担的角色。</p>
     </div>
-    <div class="metric">
-      <div class="num"><span class="todo">20–33%</span></div>
-      <div class="label">抽卡命中率</div>
-      <div class="desc">基线数据 <span class="todo">待核实</span>，需注明统计周期</div>
-    </div>
-    <div class="metric">
-      <div class="num"><span class="todo">3–5 次</span></div>
-      <div class="label">单条平均抽卡次数</div>
-      <div class="desc">直接影响人力与算力成本 <span class="todo">待核实</span></div>
-    </div>
-    <div class="metric">
-      <div class="num"><span class="todo">≈1 分钟</span></div>
-      <div class="label">日均有效成片</div>
-      <div class="desc">当前产能瓶颈 <span class="todo">待核实</span></div>
-    </div>
-  </div>
-  <div class="card" style="margin-top:26px">
-    <span class="tag">诊断结论</span>
-    <h3>瓶颈不在工具，而在"可控性"</h3>
-    <ul>
-      <li>抽卡失败集中在三类问题：<b>人物站位不准</b>、<b>多人物身份混淆</b>、<b>情绪与行为把控不足</b>。</li>
-      <li>自身短板同步梳理：镜头衔接经验、站位控制、多人物区分、情感捕捉、剧本画面敏锐度。</li>
-      <li>应对方案：设计 <b>AI 演员情绪 / 行为参考库</b>，按年龄段 × 性格维度归纳表情与肢体反应，形成可量化的表达与站位参考框架。</li>
-    </ul>
-    <div class="result">价值主张：<b>把"靠感觉抽卡"变成"按参考库执行"</b>，缩短试错轮次，提升有效产出。<span class="todo">待补：落地后的实际改善数据</span></div>
-  </div>
-</section>
+  </section>
 
-<section id="projects" class="reveal">
-  <div class="sec-head">
-    <div class="sec-no">02 / PROJECTS</div>
-    <h2>代表项目</h2>
-    <p>每个项目按"问题 — 动作 — 结果"展开，方便快速看到我的贡献方式。</p>
-  </div>
-  <div class="card">
-    <span class="tag">业务提效</span>
-    <h3>AI 视频产能诊断与提效方案</h3>
-    <ul>
-      <li>拆解 15s 成片全流程，定位抽卡命中率与日均有效产出的真实约束。</li>
-      <li>归纳三类失败主因，建立失败类型与修正动作的对应关系。</li>
-      <li>设计情绪 / 行为参考库骨架，为站位、表情、肢体语言提供统一参照。</li>
-    </ul>
-    <div class="result">我的角色：<b>问题定义 + 方法设计</b>　<span class="todo">待补：协作方与推进结果</span></div>
-  </div>
-  <div class="card">
-    <span class="tag">技术规划</span>
-    <h3>数据科学工作环境建设（Docker Desktop + JupyterHub）</h3>
-    <ul>
-      <li>盘点现状：JupyterHub、Jupyter 组件及 Anaconda / Miniconda 均未安装。</li>
-      <li>对比 WSL2 与 Docker Desktop 两条路线，结合本机 8 核 / 16GB 环境选择 Docker Desktop 方案。</li>
-      <li>形成可复用的部署路径，满足数据分析工作流需求。</li>
-    </ul>
-    <div class="result">我的角色：<b>选型论证 + 方案落地</b>　<span class="todo">待补：部署完成状态与使用者反馈</span></div>
-  </div>
-  <div class="card">
-    <span class="tag">工程排障</span>
-    <h3>开发工具链排障与 AI 能力接入</h3>
-    <ul>
-      <li>定位 Codex++ 与 Agnes AI API 集成的 <b>400 BadRequestError / Unexpected message role</b> 问题，聚焦 <code>wire_api="responses"</code> 的参数兼容性。</li>
-      <li>完成阿里云 DashScope（通义千问）API 接入与本地环境配置，支撑 AI 编程与创意工作流。</li>
-      <li>沉淀"检测兼容性 → 询问方法 → 备份 → 逐步排查"的排障习惯。</li>
-    </ul>
-    <div class="result">我的角色：<b>问题定位 + 环境打通</b>　<span class="todo">待补：最终是否修复、修复方式</span></div>
-  </div>
-</section>
+  <section class="stop r">
+    <div class="node"><span class="dot"></span><span class="num">02</span><span class="label">待填：站点名</span></div>
+    <div class="card">
+      <div class="kicker">STOP 02</div>
+      <h2>待填：节点标题</h2>
+      <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议放关键数据或事实，让内容可被验证。</p>
+    </div>
+  </section>
 
-<section id="skills" class="reveal">
-  <div class="sec-head">
-    <div class="sec-no">03 / CAPABILITY</div>
-    <h2>能力矩阵</h2>
-    <p>技术与业务并重。等级与条目均为草稿，可按实际调整。</p>
-  </div>
-  <div class="skills">
-    <div>
-      <div class="skill-row">
-        <div class="sk"><span>业务问题拆解</span><span class="todo">自评等级</span></div>
-        <div class="bar"><i style="width:85%"></i></div>
-      </div>
-      <div class="skill-row">
-        <div class="sk"><span>流程优化与量化</span><span class="todo">自评等级</span></div>
-        <div class="bar"><i style="width:80%"></i></div>
-      </div>
-      <div class="skill-row">
-        <div class="sk"><span>跨团队沟通推进</span><span class="todo">自评等级</span></div>
-        <div class="bar"><i style="width:75%"></i></div>
-      </div>
-      <div class="skill-row">
-        <div class="sk"><span>技术选型与排障</span><span class="todo">自评等级</span></div>
-        <div class="bar"><i style="width:82%"></i></div>
-      </div>
+  <section class="stop l">
+    <div class="node"><span class="dot"></span><span class="num">03</span><span class="label">待填：站点名</span></div>
+    <div class="card">
+      <div class="kicker">STOP 03</div>
+      <h2>待填：节点标题</h2>
+      <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议按"问题 — 动作 — 结果"展开。</p>
     </div>
-    <div>
-      <h3 style="font-size:17px;color:var(--navy);margin-bottom:10px">工具与技术栈</h3>
-      <div class="chips">
-        <span>Python 3.13</span><span>Java / JDK 24</span><span>Node.js</span><span>Git</span>
-        <span>Docker Desktop</span><span>IntelliJ IDEA</span><span>PyCharm</span>
-        <span>DashScope API</span><span>JupyterHub（规划中）</span>
-      </div>
-      <div class="card" style="margin-top:24px;box-shadow:none;padding:18px 20px">
-        <div style="font-size:14px;color:var(--muted)">
-          <span class="todo">待补：与晋升目标职级对应的核心能力要求，逐条说明我已具备 / 正在补齐</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="growth" class="reveal">
-  <div class="sec-head">
-    <div class="sec-no">04 / NEXT</div>
-    <h2>成长规划</h2>
-    <p>如果获得晋升，我将把精力投向这三件事。</p>
-  </div>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="when">0 – 3 个月</div>
-      <h3>把参考库变成团队可复用资产</h3>
-      <p>完成情绪 / 行为参考库结构化整理，沉淀站位与表情规范，形成可交付给团队的标准。<span class="todo">待补：可衡量目标</span></p>
+  <section class="stop r">
+    <div class="node"><span class="dot"></span><span class="num">04</span><span class="label">待填：站点名</span></div>
+    <div class="card">
+      <div class="kicker">STOP 04</div>
+      <h2>待填：节点标题</h2>
+      <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议说明你的独特贡献，而不是团队整体成果。</p>
     </div>
-    <div class="tl-item">
-      <div class="when">3 – 6 个月</div>
-      <h3>建立产能基线与目标管理</h3>
-      <p>统一抽卡命中率、返工次数、有效成片等口径，让提效效果可以被持续度量。<span class="todo">待补：可衡量目标</span></p>
-    </div>
-    <div class="tl-item">
-      <div class="when">6 – 12 个月</div>
-      <h3>带人 + 沉淀方法</h3>
-      <p>把个人经验转成培训与检查清单，帮助新同事更快跨过镜头衔接与站位控制门槛。<span class="todo">待补：可衡量目标</span></p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="closing">
-  <h2>感谢聆听</h2>
-  <p>期待有机会把已验证的方法，放到更大的范围里去。</p>
-  <div class="contact">
-    <span class="todo">待填：联系方式 / 邮箱</span>　·　<span class="todo">待填：汇报日期</span>
-  </div>
-</section>
+  <section class="stop l">
+    <div class="node"><span class="dot"></span><span class="num">05</span><span class="label">待填：站点名</span></div>
+    <div class="card">
+      <div class="kicker">STOP 05</div>
+      <h2>待填：节点标题</h2>
+      <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议写成可衡量的目标，避免空泛表述。</p>
+    </div>
+  </section>
 
-<footer>本页为个人述职展示草稿 · 内容以最终汇报版为准</footer>
+  <section class="stop r">
+    <div class="node"><span class="dot"></span><span class="num">06</span><span class="label">待填：站点名</span></div>
+    <div class="card">
+      <div class="kicker">STOP 06</div>
+      <h2>待填：节点标题</h2>
+      <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议用一句话收尾，并留下联系方式。</p>
+    </div>
+  </section>
+
+</main>
 
 <script>
-  var progress = document.getElementById('progress');
-  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  (function () {
+    var stops = Array.prototype.slice.call(document.querySelectorAll('.stop'));
+    var current = document.getElementById('currentIdx');
+    var total = document.getElementById('totalIdx');
+    total.textContent = String(stops.length).padStart(2, '0');
 
-  window.addEventListener('scroll', function () {
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-    var position = h.scrollTop + 160;
-    var current = -1;
-    sections.forEach(function (s, i) { if (s.offsetTop <= position) current = i; });
-    links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
-  }, { passive: true });
+    function update() {
+      var center = window.innerHeight / 2;
+      var best = -1;
+      var min = Infinity;
+      for (var i = 0; i < stops.length; i++) {
+        var r = stops[i].getBoundingClientRect();
+        var d = Math.abs((r.top + r.height / 2) - center);
+        if (d < min) { min = d; best = i; }
+      }
+      var active = min < window.innerHeight * 0.42 ? best : -1;
+      for (var j = 0; j < stops.length; j++) {
+        stops[j].classList.toggle('active', j === active);
+      }
+      current.textContent = active < 0 ? '--' : String(active + 1).padStart(2, '0');
+    }
 
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('show'); });
-  }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
 </script>
 </body>
 </html>
