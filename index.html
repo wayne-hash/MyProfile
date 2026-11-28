@@ -6,34 +6,63 @@
 <title>晋升路线图 · 自我展示</title>
 <style>
   :root {
-    --navy: #14283f;
-    --gold: #c6a15b;
-    --ink: #1f2933;
-    --bg: #f6f8fb;
-    --line: #dde5ee;
-    --todo-bg: #fff4d6;
-    --todo-line: #d9a441;
+    --paper: #f1e9d6;
+    --paper-light: #faf6ea;
+    --ink: #1c3a4a;
+    --accent: #a97b2f;
+    --muted: #8f8876;
+    --grid: rgba(120, 96, 60, .075);
+    --todo-bg: #ffeab0;
+    --todo-line: #c99a3e;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
-    background: var(--bg);
-    color: var(--ink);
+    color: #2b3238;
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse 70% 45% at 12% 6%, rgba(255,255,255,.62), transparent 72%),
+      radial-gradient(ellipse 60% 50% at 88% 76%, rgba(201,178,128,.26), transparent 72%),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  }
+  /* 等高线纹理 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .6;
+    background-image:
+      repeating-radial-gradient(ellipse 340px 200px at 80% 16%, transparent 0 23px, rgba(120,96,60,.085) 24px 25px),
+      repeating-radial-gradient(ellipse 280px 180px at 10% 70%, transparent 0 27px, rgba(120,96,60,.07) 28px 29px);
+  }
+  /* 纸张噪点 */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .todo {
     background: var(--todo-bg);
     border-bottom: 1px dashed var(--todo-line);
-    color: #7a5310;
+    color: #7d5a18;
     padding: 0 5px;
     border-radius: 3px;
-    font-size: 0.9em;
+    font-size: .9em;
   }
 
-  /* 顶部信息条 */
+  /* 顶栏 */
   .topbar {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -41,45 +70,85 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 17px 34px;
-    background: rgba(246, 248, 251, 0.9);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    padding: 15px 34px;
+    background: rgba(241,233,214,.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(120,96,60,.24);
   }
-  .brand { font-size: 14px; font-weight: 600; color: var(--navy); letter-spacing: .08em; }
-  .brand span { font-weight: 400; color: #8a98a8; margin-left: 10px; font-size: 12px; }
-  .counter { font-size: 13px; color: #8a98a8; letter-spacing: .18em; font-variant-numeric: tabular-nums; }
-  .counter b { color: var(--navy); font-weight: 600; }
+  .topbar::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 2px;
+    border-bottom: 1px solid rgba(120,96,60,.11);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: .1em;
+  }
+  .brand span { font-weight: 500; color: #a49a82; font-size: 11px; letter-spacing: .22em; }
+  .top-right { display: flex; align-items: center; gap: 18px; }
+  .compass { width: 30px; height: 30px; color: #a49a82; }
+  .compass svg { width: 100%; height: 100%; display: block; }
+  .counter { font-size: 13px; color: #a49a82; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+  .counter b { color: var(--accent); font-weight: 700; font-size: 15px; }
+
   .notice {
     position: fixed;
     z-index: 21;
     left: 50%;
-    bottom: 22px;
+    bottom: 20px;
     transform: translateX(-50%);
-    background: #fff8e6;
-    border: 1px solid #f0dfb8;
+    background: rgba(255,248,226,.95);
+    border: 1px solid #dcc894;
     color: #755418;
     font-size: 12px;
-    padding: 8px 16px;
-    border-radius: 20px;
+    padding: 8px 14px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     gap: 12px;
     white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(80,60,20,.12);
   }
   .notice button {
-    border: 1px solid #d9c69c;
+    border: 1px solid #cbb780;
     background: transparent;
     color: #755418;
-    border-radius: 10px;
+    border-radius: 3px;
     cursor: pointer;
     padding: 0 8px;
     font-size: 11px;
+  }
+  .legend {
+    position: fixed;
+    left: 26px;
+    bottom: 22px;
+    z-index: 10;
+    font-size: 10px;
+    color: #9a917c;
+    letter-spacing: .12em;
+    line-height: 1.8;
+    pointer-events: none;
+  }
+  .legend .lg-line {
+    display: inline-block;
+    width: 34px;
+    vertical-align: middle;
+    margin-right: 8px;
+    border-top: 2px solid var(--ink);
+    position: relative;
+  }
+  .legend .lg-line::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    border-top: 1px dashed var(--paper-light);
   }
 
   /* 路线容器 */
   .journey {
     position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 1180px;
     margin: 0 auto;
@@ -91,142 +160,169 @@
     height: 100%;
     z-index: 0;
     pointer-events: none;
+    overflow: visible;
   }
+  .route-halo { fill: none; stroke: rgba(28,58,74,.09); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+  .route-main { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .route-inner { fill: none; stroke: var(--paper-light); stroke-width: 1.4; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .9; }
 
   /* 每个站点 */
   .stop {
     position: relative;
     height: 100vh;
-    min-height: 660px;
+    min-height: 640px;
     z-index: 1;
   }
-  .stop.l { --x: 30%; }
-  .stop.r { --x: 70%; }
+  /* 不等幅蜿蜒，避免单纯 S 线 */
+  .stop:nth-child(1) { --nx: 31%; }
+  .stop:nth-child(2) { --nx: 68%; }
+  .stop:nth-child(3) { --nx: 38%; }
+  .stop:nth-child(4) { --nx: 64%; }
+  .stop:nth-child(5) { --nx: 28%; }
+  .stop:nth-child(6) { --nx: 60%; }
 
-  .node {
+  /* 圆点独立定位，中心严格落在 --nx，缩放不影响中心 */
+  .dot {
+    position: absolute;
+    left: var(--nx);
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper-light);
+    border: 2.5px solid var(--ink);
+    box-shadow: 0 0 0 4px rgba(241,233,214,.92), 0 2px 6px rgba(28,58,74,.2);
+    z-index: 3;
+    transition: width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), background .5s, border-color .5s, box-shadow .5s;
+  }
+  .marker {
     position: absolute;
     top: 50%;
-    left: var(--x);
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
-  }
-  .stop.r .node { flex-direction: row-reverse; }
-  .dot {
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    background: #c3cedb;
-    border: 3px solid var(--bg);
-    box-shadow: 0 0 0 1px #d5dfea;
-    flex: none;
-    transition: width .5s cubic-bezier(.2, .8, .2, 1), height .5s cubic-bezier(.2, .8, .2, 1), background .5s, box-shadow .5s;
-  }
-  .num, .label {
-    font-size: 13px;
-    color: #a4b1c0;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .1em;
+    color: #a49a82;
+    z-index: 2;
+    white-space: nowrap;
     transition: color .5s, font-size .5s;
   }
-  .num { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+  .stop:nth-child(odd) .marker { left: calc(var(--nx) + 20px); }
+  .stop:nth-child(even) .marker { right: calc(100% - var(--nx) + 20px); }
 
   .card {
     position: absolute;
     top: 50%;
-    width: min(430px, 40vw);
+    width: min(400px, 34vw);
     opacity: 0;
-    transform: translateY(-50%) scale(.92);
-    transition: opacity .5s, transform .5s cubic-bezier(.2, .8, .2, 1);
+    transform: translateY(-50%) scale(.94);
+    transition: opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1);
     pointer-events: none;
+    z-index: 2;
   }
-  .stop.l .card { left: calc(30% + 62px); }
-  .stop.r .card { right: calc(30% + 62px); text-align: right; }
+  .stop:nth-child(odd) .card { left: calc(var(--nx) + 60px); }
+  .stop:nth-child(even) .card { right: calc(100% - var(--nx) + 60px); text-align: right; }
   .kicker {
-    font-size: 12px;
-    color: var(--gold);
-    letter-spacing: .24em;
-    font-weight: 600;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: .2em;
+    font-weight: 700;
   }
   .card h2 {
-    font-size: 22px;
-    color: #9aa7b5;
-    margin: 10px 0 16px;
+    font-size: 21px;
+    color: #9e9787;
+    margin: 10px 0 14px;
     font-weight: 600;
     transition: color .5s, font-size .5s;
   }
   .card p, .card ul {
-    font-size: 14px;
-    color: #a4b1c0;
+    font-size: 13.5px;
+    color: #a09889;
     line-height: 1.95;
     transition: color .5s, font-size .5s;
   }
   .card ul { margin-left: 18px; }
   .card li { margin-bottom: 6px; }
-  .stop.r .card ul { list-style-position: inside; margin-left: 0; }
+  .stop:nth-child(even) .card ul { list-style-position: inside; margin-left: 0; }
 
   /* 激活状态 */
   .stop.active .dot {
-    width: 32px;
-    height: 32px;
-    background: var(--navy);
-    box-shadow: 0 0 0 5px rgba(198, 161, 91, .32), 0 8px 20px rgba(20, 40, 63, .28);
+    width: 30px;
+    height: 30px;
+    background: var(--ink);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 6px rgba(169,123,47,.26), 0 6px 18px rgba(28,58,74,.34);
   }
-  .stop.active .num, .stop.active .label { color: var(--ink); font-size: 14px; font-weight: 600; }
+  .stop.active .dot::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    background: var(--paper-light);
+  }
+  .stop.active .marker { color: var(--accent); font-size: 14px; font-weight: 700; }
   .stop.active .card { opacity: 1; transform: translateY(-50%) scale(1); pointer-events: auto; }
-  .stop.active .card h2 { color: #14181d; font-size: 30px; }
-  .stop.active .card p, .stop.active .card ul { color: #3b4552; font-size: 15px; }
+  .stop.active .card h2 { color: #17222a; font-size: 29px; }
+  .stop.active .card p, .stop.active .card ul { color: #3b454e; font-size: 15px; }
 
-  @media (max-width: 760px) {
-    .topbar { padding: 14px 18px; }
+  @media (max-width: 860px) {
+    .topbar { padding: 13px 16px; }
     .brand span { display: none; }
-    .route-svg { display: none; }
-    .journey::before {
-      content: "";
-      position: absolute;
-      left: 15%;
-      top: 0; bottom: 0;
-      width: 2px;
-      background: var(--line);
-    }
-    .stop.l, .stop.r { --x: 15%; }
-    .stop.r .node { flex-direction: row; }
-    .stop.l .card, .stop.r .card {
-      left: calc(15% + 42px);
+    .compass { width: 24px; height: 24px; }
+    .top-right { gap: 12px; }
+    /* 窄屏仍走蜿蜒曲线，只是摆幅收窄；不再隐藏 SVG */
+    .stop:nth-child(n) { --nx: 28%; }
+    .stop:nth-child(2) { --nx: 14%; }
+    .stop:nth-child(3) { --nx: 30%; }
+    .stop:nth-child(4) { --nx: 12%; }
+    .stop:nth-child(5) { --nx: 26%; }
+    .stop:nth-child(6) { --nx: 16%; }
+    .marker { display: none; }
+    .stop:nth-child(n) .card {
+      left: calc(var(--nx) + 30px);
       right: auto;
       text-align: left;
-      width: calc(85% - 62px);
+      width: calc(100% - var(--nx) - 44px);
     }
-    .stop.r .card ul { list-style-position: outside; margin-left: 18px; }
-    .card h2 { font-size: 20px; }
+    .stop:nth-child(n) .card ul { list-style-position: outside; margin-left: 18px; }
+    .card h2 { font-size: 19px; }
     .stop.active .card h2 { font-size: 24px; }
-    .notice { bottom: 14px; font-size: 11px; white-space: normal; width: calc(100% - 32px); justify-content: center; }
+    .legend { display: none; }
+    .notice { bottom: 12px; font-size: 10.5px; white-space: normal; width: calc(100% - 28px); justify-content: center; }
   }
 
   @media print {
-    .topbar, .notice { display: none; }
-    .route-svg, .journey::before { display: none; }
-    .stop { height: auto; min-height: 0; padding: 34px 0; page-break-inside: avoid; }
-    .node { position: static; transform: none; margin-bottom: 14px; }
-    .dot { width: 14px; height: 14px; background: var(--navy); }
-    .num, .label { color: var(--ink); }
-    .card, .stop.l .card, .stop.r .card {
-      position: static;
-      opacity: 1;
-      transform: none;
-      width: 100%;
-      text-align: left;
+    body { background: #fff; }
+    body::before, body::after { display: none; }
+    .topbar, .notice, .legend, .route-svg { display: none; }
+    .stop { height: auto; min-height: 0; padding: 30px 0; page-break-inside: avoid; }
+    .dot { position: static; transform: none; display: inline-block; width: 12px; height: 12px; vertical-align: middle; }
+    .marker { position: static; transform: none; display: inline-block; margin-left: 8px; color: var(--ink); }
+    .card, .stop:nth-child(n) .card {
+      position: static; opacity: 1; transform: none; width: 100%; text-align: left; margin-top: 8px;
     }
-    .card h2, .stop.active .card h2 { font-size: 22px; color: #111; }
-    .card p, .card ul, .stop.active .card p, .stop.active .card ul { font-size: 14px; color: #333; }
+    .card h2, .stop.active .card h2 { font-size: 20px; color: #111; }
+    .card p, .card ul, .stop.active .card p, .stop.active .card ul { font-size: 13px; color: #333; }
   }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="brand">晋升路线图 <span>SELF PRESENTATION</span></div>
-  <div class="counter"><b id="currentIdx">--</b> / <span id="totalIdx">06</span></div>
+  <div class="brand">晋升路线图 <span>EXPEDITION LOG</span></div>
+  <div class="top-right">
+    <div class="compass" aria-hidden="true">
+      <svg viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+        <circle cx="22" cy="22" r="14" fill="none" stroke="currentColor" stroke-width=".6" opacity=".3"/>
+        <path d="M22 6 L25.5 22 L22 18.5 L18.5 22 Z" fill="currentColor" opacity=".8"/>
+        <path d="M22 38 L18.5 22 L22 25.5 L25.5 22 Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+        <text x="22" y="15" text-anchor="middle" font-size="7" fill="currentColor" font-family="sans-serif">N</text>
+      </svg>
+    </div>
+    <div class="counter"><b id="currentIdx">--</b> / <span id="totalIdx">06</span></div>
+  </div>
 </div>
 
 <div class="notice" id="notice">
@@ -234,64 +330,72 @@
   <button onclick="document.getElementById('notice').style.display='none'">隐藏</button>
 </div>
 
+<div class="legend" aria-hidden="true"><span class="lg-line"></span>ROUTE · 6 STOPS</div>
+
 <main class="journey" id="journey">
 
-  <svg class="route-svg" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M 50 0 C 50 25 30 25 30 50 C 30 100 70 100 70 150 C 70 200 30 200 30 250 C 30 300 70 300 70 350 C 70 400 30 400 30 450 C 30 500 70 500 70 550 C 70 575 70 575 70 600"
-          fill="none" stroke="#d5dfea" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-    <path d="M 50 0 C 50 25 30 25 30 50 C 30 100 70 100 70 150 C 70 200 30 200 30 250 C 30 300 70 300 70 350 C 70 400 30 400 30 450 C 30 500 70 500 70 550 C 70 575 70 575 70 600"
-          fill="none" stroke="#9fb0c2" stroke-width="1.1" stroke-dasharray="5 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  <svg class="route-svg" id="routeSvg" aria-hidden="true">
+    <path class="route-halo" id="routeHalo"></path>
+    <path class="route-main" id="routeMain"></path>
+    <path class="route-inner" id="routeInner"></path>
+    <g id="routeTicks"></g>
   </svg>
 
-  <section class="stop l">
-    <div class="node"><span class="dot"></span><span class="num">01</span><span class="label">待填：站点名</span></div>
+  <section class="stop">
+    <div class="dot"></div>
+    <div class="marker">01</div>
     <div class="card">
-      <div class="kicker">STOP 01</div>
+      <div class="kicker">STOP 01 · 待填：站点名</div>
       <h2>待填：节点标题</h2>
       <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议用一两句话说明背景与你承担的角色。</p>
     </div>
   </section>
 
-  <section class="stop r">
-    <div class="node"><span class="dot"></span><span class="num">02</span><span class="label">待填：站点名</span></div>
+  <section class="stop">
+    <div class="dot"></div>
+    <div class="marker">02</div>
     <div class="card">
-      <div class="kicker">STOP 02</div>
+      <div class="kicker">STOP 02 · 待填：站点名</div>
       <h2>待填：节点标题</h2>
       <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议放关键数据或事实，让内容可被验证。</p>
     </div>
   </section>
 
-  <section class="stop l">
-    <div class="node"><span class="dot"></span><span class="num">03</span><span class="label">待填：站点名</span></div>
+  <section class="stop">
+    <div class="dot"></div>
+    <div class="marker">03</div>
     <div class="card">
-      <div class="kicker">STOP 03</div>
+      <div class="kicker">STOP 03 · 待填：站点名</div>
       <h2>待填：节点标题</h2>
       <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议按"问题 — 动作 — 结果"展开。</p>
     </div>
   </section>
 
-  <section class="stop r">
-    <div class="node"><span class="dot"></span><span class="num">04</span><span class="label">待填：站点名</span></div>
+  <section class="stop">
+    <div class="dot"></div>
+    <div class="marker">04</div>
     <div class="card">
-      <div class="kicker">STOP 04</div>
+      <div class="kicker">STOP 04 · 待填：站点名</div>
       <h2>待填：节点标题</h2>
       <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议说明你的独特贡献，而不是团队整体成果。</p>
     </div>
   </section>
 
-  <section class="stop l">
-    <div class="node"><span class="dot"></span><span class="num">05</span><span class="label">待填：站点名</span></div>
+  <section class="stop">
+    <div class="dot"></div>
+    <div class="marker">05</div>
     <div class="card">
-      <div class="kicker">STOP 05</div>
+      <div class="kicker">STOP 05 · 待填：站点名</div>
       <h2>待填：节点标题</h2>
       <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议写成可衡量的目标，避免空泛表述。</p>
     </div>
   </section>
 
-  <section class="stop r">
-    <div class="node"><span class="dot"></span><span class="num">06</span><span class="label">待填：站点名</span></div>
+  <section class="stop">
+    <div class="dot"></div>
+    <div class="marker">06</div>
     <div class="card">
-      <div class="kicker">STOP 06</div>
+      <div class="kicker">STOP 06 · 待填：站点名</div>
       <h2>待填：节点标题</h2>
       <p><span class="todo">待填：这一站要讲的核心内容</span><br>建议用一句话收尾，并留下联系方式。</p>
     </div>
@@ -301,29 +405,93 @@
 
 <script>
   (function () {
-    var stops = Array.prototype.slice.call(document.querySelectorAll('.stop'));
+    var journey = document.getElementById('journey');
+    var svg = document.getElementById('routeSvg');
+    var mainPath = document.getElementById('routeMain');
+    var haloPath = document.getElementById('routeHalo');
+    var innerPath = document.getElementById('routeInner');
+    var ticks = document.getElementById('routeTicks');
+    var dots = Array.prototype.slice.call(journey.querySelectorAll('.dot'));
+    var stops = Array.prototype.slice.call(journey.querySelectorAll('.stop'));
     var current = document.getElementById('currentIdx');
     var total = document.getElementById('totalIdx');
     total.textContent = String(stops.length).padStart(2, '0');
 
+    function f(n) { return Math.round(n * 10) / 10; }
+
+    // Catmull-Rom 转三次贝塞尔：曲线严格经过每个给定点
+    function smooth(points) {
+      var d = 'M ' + f(points[0].x) + ' ' + f(points[0].y);
+      for (var i = 0; i < points.length - 1; i++) {
+        var p0 = points[i - 1] || points[i];
+        var p1 = points[i];
+        var p2 = points[i + 1];
+        var p3 = points[i + 2] || p2;
+        d += ' C ' + f(p1.x + (p2.x - p0.x) / 6) + ' ' + f(p1.y + (p2.y - p0.y) / 6)
+           + ' ' + f(p2.x - (p3.x - p1.x) / 6) + ' ' + f(p2.y - (p3.y - p1.y) / 6)
+           + ' ' + f(p2.x) + ' ' + f(p2.y);
+      }
+      return d;
+    }
+
+    function drawRoute() {
+      var jr = journey.getBoundingClientRect();
+      var w = journey.clientWidth;
+      var h = journey.offsetHeight;
+
+      // 读取每个圆点的真实中心坐标（相对 journey），不受字号/激活缩放影响
+      var pts = dots.map(function (dot) {
+        var r = dot.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - jr.left, y: r.top + r.height / 2 - jr.top };
+      });
+      if (pts.length < 2) return;
+
+      // 首尾各延伸一段，让路线像从图外延伸进来
+      var first = pts[0], second = pts[1];
+      var last = pts[pts.length - 1], prev = pts[pts.length - 2];
+      var all = [{ x: first.x - (second.x - first.x) * .25, y: -40 }]
+        .concat(pts)
+        .concat([{ x: last.x + (last.x - prev.x) * .25, y: h + 40 }]);
+
+      var d = smooth(all);
+      [haloPath, mainPath, innerPath].forEach(function (p) { p.setAttribute('d', d); });
+
+      // 沿路线均匀撒里程刻度，强化"路径"质感
+      var marks = '';
+      var len = mainPath.getTotalLength();
+      for (var t = .06; t < .99; t += .055) {
+        var pt = mainPath.getPointAtLength(len * t);
+        marks += '<circle cx="' + f(pt.x) + '" cy="' + f(pt.y) + '" r="1.7" fill="#a97b2f" opacity=".55"/>';
+      }
+      ticks.innerHTML = marks;
+    }
+
     function update() {
       var center = window.innerHeight / 2;
-      var best = -1;
-      var min = Infinity;
+      var best = -1, min = Infinity;
       for (var i = 0; i < stops.length; i++) {
         var r = stops[i].getBoundingClientRect();
-        var d = Math.abs((r.top + r.height / 2) - center);
-        if (d < min) { min = d; best = i; }
+        var dist = Math.abs((r.top + r.height / 2) - center);
+        if (dist < min) { min = dist; best = i; }
       }
-      var active = min < window.innerHeight * 0.42 ? best : -1;
+      var active = min < window.innerHeight * .42 ? best : -1;
       for (var j = 0; j < stops.length; j++) {
         stops[j].classList.toggle('active', j === active);
       }
       current.textContent = active < 0 ? '--' : String(active + 1).padStart(2, '0');
     }
 
+    var rtimer;
+    function onResize() {
+      clearTimeout(rtimer);
+      rtimer = setTimeout(function () { drawRoute(); update(); }, 80);
+    }
+
+    window.addEventListener('resize', onResize);
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('load', function () { drawRoute(); update(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawRoute);
+    drawRoute();
     update();
   })();
 </script>
